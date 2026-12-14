@@ -1,0 +1,17 @@
+# secrets
+.env
+data/kite_token.json
+# local data (market data is personal-use only - never commit it)
+data/*
+!data/.gitkeep
+*.db
+*.log
+*.csv.gz
+# python / tools
+__pycache__/
+.pytest_cache/
+.venv/
+.streamlit/
+# local folders
+_archive/
+_github_release/
