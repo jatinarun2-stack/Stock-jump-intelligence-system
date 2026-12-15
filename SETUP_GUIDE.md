@@ -95,6 +95,8 @@ To look at a past day: `.\report.ps1 2026-12-04`. Run without a date on a holida
 ## Part 4 – Reading the outputs
 
 ### The scanner window
+Example screenshots of every item below are in the [README](README.md#screenshots-live-run-14-dec-2026).
+
 - **Startup lines** end with `ready: 489/495 stocks eligible`. If the `kite:` line shows an error, run `python scripts\kite_login.py` again.
 - **One line per minute**, for example `[09:16] scanned 489 in 5161 ms; alerts 0; top: IIFL -4.2% J57`. The scan should take well under 60 s. `J57` is the Jump Score out of 100. An alert needs about 70 plus several other conditions.
 - **⚡ EARLY** lines are tick-based heads-ups (≥2% in 3 minutes on ≥3× volume). They are right about half the time; treat them as "look at this", not a signal.

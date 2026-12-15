@@ -2,6 +2,8 @@
 
 A real-time scanner for Indian equities (NSE) that detects **statistically unusual price moves**, explains them with **exchange filings and news**, and then **tests itself honestly**. Every alert is logged, followed up and scored. On top of the scanner sits a small **Strategy Lab** for daily-bar research and two forward paper books.
 
+> **Setup and daily use:** [SETUP_GUIDE.md](SETUP_GUIDE.md) · **Results:** [RESULTS.md](RESULTS.md)
+>
 > Research and information tool only. It places no orders and gives no buy or sell advice. Market data comes from a personal Zerodha Kite Connect subscription and is **not** included in this repository.
 
 **Headline finding:** the detector works, catching about 3 in 4 big movers, often within minutes. But trading the alerts has **no edge after costs**, and two rules that looked good in back-tests did not survive live testing. See [RESULTS.md](RESULTS.md).
@@ -51,6 +53,28 @@ flowchart LR
 - **Ideal book:** the Lab's combination of rules, in fractional sizes.
 - **Realistic book:** the same signals in a ₹10 lakh account. Futures trade in whole lots with 25% margin, positions close at expiry, shares are whole numbers, and signals the account cannot afford are skipped and listed.
 
+## Screenshots (live run, 14 Dec 2026)
+
+**An alert as it appears in the scanner.** It shows the price and day move, the move over each time window, ATR context, volume against the normal volume for that minute of the day, the Jump Score, the market / sector / company split, back-tested history, and the catalyst check. Here no filing or news was found, so the reason is reported as unexplained instead of being guessed.
+
+![Unusual-move alert: Paradeep Phosphates](docs/images/alert_unusual_move_paradeep.png)
+
+**A follow-up on an existing alert ("move extending").** The company accounts for 98% of the move; the market and sector were flat.
+
+![Move-extending update: Tata Communications](docs/images/alert_move_extending_tatacomm.png)
+
+**A pullback on a strong day, with related news attached.** The news item is labelled LOW confidence and "not confirmed", because it is coverage of the move, not a filing.
+
+![Pullback alert with news: Avanti Feeds](docs/images/alert_pullback_with_news_avantifeed.png)
+
+**The per-minute scan log.** Each line lists the number of stocks scanned, the scan time and the top movers with their Jump Scores. New NSE filings and news are stored as they arrive.
+
+![Per-minute scan log](docs/images/scan_log_per_minute.png)
+
+**The speed monitor (`speed.ps1`).** Seconds per one-minute scan during the day. Anything above the 60 s line would skip minutes. On this day the scan time rose from about 3 s to about 25 s mid-session but stayed under the limit, with no stale-data minutes.
+
+![Scan-speed monitor](docs/images/speed_monitor.png)
+
 ## Repository layout
 
 | Path | Contents |
@@ -68,6 +92,8 @@ flowchart LR
 | `ARCHITECTURE.md`, `DATA_SOURCES.md` | design notes, data sources and their limits |
 
 ## Quick start
+
+**New here? Follow [SETUP_GUIDE.md](SETUP_GUIDE.md)**: install, Kite keys, the daily routine and how to read every report.
 
 ```bash
 python -m venv .venv

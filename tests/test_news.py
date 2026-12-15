@@ -79,11 +79,11 @@ def test_parse_publisher_feed():
     ("Nestle India shares jump 3% after price hike", ["NESTLEIND"]),
     ("SBI Life Insurance Q2 premium growth beats estimates", []),           # excluded entity
     ("SBI raises lending rates; SBI Life unaffected", ["SBIN"]),             # real SBI mention outside exclusion
-    ("ITC Hotels gets new chairman", []),
+    ("ITC Hotels gets new chairman", ["ITCHOTELS"]),                       # its own listed company, not ITC
     ("ITC to demerge another vertical", ["ITC"]),
     ("Switchgear stocks in focus", []),                                       # 'itc' inside a word
     ("Tech Mahindra wins deal; Mahindra & Mahindra sales up", ["TECHM", "M&M"]),
-    ("Reliance Power shares hit upper circuit", []),
+    ("Reliance Power shares hit upper circuit", ["RPOWER"]),              # not RELIANCE
     ("Reliance Industries, Tata Steel lead gains", ["RELIANCE", "TATASTEEL"]),
     ("Dr. Reddy's recalls batch in US", ["DRREDDY"]),
     ("HUL and Hindustan Unilever price hikes", ["HINDUNILVR"]),
