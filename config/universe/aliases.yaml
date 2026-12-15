@@ -1,0 +1,40 @@
+# How each company is written in news headlines.
+#   names:    matched case-INsensitively as whole words ("tata power" == "Tata Power")
+#   symbols:  matched case-SENSITIVELY as whole words (so "ITC" does not match "itc" inside text,
+#             and "SBI" stays upper-case)
+#   exclude:  phrases that look like the company but are a DIFFERENT listed entity
+#             (e.g. "SBI Life", "NTPC Green"); a mention inside them does not count
+# Companies not listed here are matched by their name from the universe CSV (minus Ltd/Limited).
+TCS:        {names: [Tata Consultancy Services, Tata Consultancy], symbols: [TCS]}
+INFY:       {names: [Infosys], symbols: [INFY]}
+HCLTECH:    {names: [HCL Technologies, HCLTech, HCL Tech], symbols: [HCLTECH]}
+WIPRO:      {names: [Wipro]}
+TECHM:      {names: [Tech Mahindra, TechM]}
+HDFCBANK:   {names: [HDFC Bank], exclude: [HDFC Bank Parks]}
+ICICIBANK:  {names: [ICICI Bank], exclude: [ICICI Prudential, ICICI Lombard, ICICI Securities]}
+SBIN:       {names: [State Bank of India], symbols: [SBI, SBIN], exclude: [SBI Life, SBI Card, SBI Cards, SBI Mutual Fund, SBI MF, SBI General, SBI Funds]}
+KOTAKBANK:  {names: [Kotak Mahindra Bank, Kotak Bank, Kotak Mahindra]}
+AXISBANK:   {names: [Axis Bank], exclude: [Axis Mutual Fund, Axis MF, Axis Securities]}
+RELIANCE:   {names: [Reliance Industries, Reliance Jio, Reliance Retail], symbols: [RIL], exclude: [Reliance Power, Reliance Infrastructure, Reliance Infra, Reliance Capital, Reliance Communications, Reliance Home Finance]}
+ONGC:       {names: [Oil and Natural Gas Corporation, Oil & Natural Gas Corp], symbols: [ONGC], exclude: [ONGC Videsh]}
+NTPC:       {names: [], symbols: [NTPC], exclude: [NTPC Green]}
+POWERGRID:  {names: [Power Grid Corporation, Power Grid Corp, PowerGrid], symbols: [POWERGRID]}
+TATAPOWER:  {names: [Tata Power]}
+MARUTI:     {names: [Maruti Suzuki, Maruti]}
+M&M:        {names: [Mahindra & Mahindra, Mahindra and Mahindra], symbols: ["M&M"], exclude: [Mahindra Finance, Mahindra Lifespace, Mahindra Holidays, Tech Mahindra, Kotak Mahindra]}
+BAJAJ-AUTO: {names: [Bajaj Auto], exclude: [Bajaj Finance, Bajaj Finserv]}
+EICHERMOT:  {names: [Eicher Motors, Royal Enfield]}
+HEROMOTOCO: {names: [Hero MotoCorp, Hero Moto Corp]}
+SUNPHARMA:  {names: [Sun Pharma, Sun Pharmaceutical]}
+DRREDDY:    {names: ["Dr Reddy's", "Dr. Reddy's", Dr Reddys, Dr Reddy, Dr. Reddy]}
+CIPLA:      {names: [Cipla]}
+DIVISLAB:   {names: ["Divi's Laboratories", "Divi's Lab", Divis Lab, "Divi's"]}
+HINDUNILVR: {names: [Hindustan Unilever], symbols: [HUL]}
+ITC:        {names: [], symbols: [ITC], exclude: [ITC Hotels]}
+NESTLEIND:  {names: [Nestle India, Nestlé India]}
+BRITANNIA:  {names: [Britannia Industries, Britannia]}
+TATASTEEL:  {names: [Tata Steel]}
+JSWSTEEL:   {names: [JSW Steel]}
+HINDALCO:   {names: [Hindalco]}
+VEDL:       {names: [Vedanta], exclude: [Vedanta Resources]}
+ICICILIFE:  {names: [ICICI Life Insurance, ICICI Life, ICICI Prudential Life Insurance, ICICI Pru Life, ICICIPRULI]}

@@ -1,0 +1,129 @@
+{
+  "source": "back-test of the live scanner on Kite 1-minute history",
+  "days": 43,
+  "period": "2026-08-19 to 2026-10-21",
+  "n": 2327,
+  "cost_pct": 0.1,
+  "buckets": {
+    "DOWN|09:16-09:20": {
+      "n": 216,
+      "ahead60": 0.468,
+      "mfe60": 0.97,
+      "mae60": -0.92,
+      "net60_mean": -0.04
+    },
+    "DOWN|09:21-10:00": {
+      "n": 181,
+      "ahead60": 0.497,
+      "mfe60": 0.9,
+      "mae60": -0.89,
+      "net60_mean": -0.14
+    },
+    "DOWN|10:01-12:00": {
+      "n": 175,
+      "ahead60": 0.526,
+      "mfe60": 0.69,
+      "mae60": -0.66,
+      "net60_mean": 0.01
+    },
+    "DOWN|12:01-13:00": {
+      "n": 72,
+      "ahead60": 0.444,
+      "mfe60": 0.58,
+      "mae60": -0.74,
+      "net60_mean": -0.23
+    },
+    "DOWN|13:01-13:55": {
+      "n": 63,
+      "ahead60": 0.429,
+      "mfe60": 0.68,
+      "mae60": -0.78,
+      "net60_mean": -0.36
+    },
+    "DOWN|13:56-15:30": {
+      "n": 168,
+      "ahead60": 0.429,
+      "mfe60": 0.53,
+      "mae60": -0.66,
+      "net60_mean": -0.2
+    },
+    "UP|09:16-09:20": {
+      "n": 251,
+      "ahead60": 0.458,
+      "mfe60": 1.43,
+      "mae60": -1.13,
+      "net60_mean": -0.06
+    },
+    "UP|09:21-10:00": {
+      "n": 358,
+      "ahead60": 0.43,
+      "mfe60": 0.9,
+      "mae60": -0.95,
+      "net60_mean": -0.17
+    },
+    "UP|10:01-12:00": {
+      "n": 399,
+      "ahead60": 0.434,
+      "mfe60": 0.64,
+      "mae60": -0.74,
+      "net60_mean": -0.07
+    },
+    "UP|12:01-13:00": {
+      "n": 111,
+      "ahead60": 0.378,
+      "mfe60": 0.68,
+      "mae60": -0.77,
+      "net60_mean": -0.2
+    },
+    "UP|13:01-13:55": {
+      "n": 87,
+      "ahead60": 0.494,
+      "mfe60": 0.53,
+      "mae60": -0.62,
+      "net60_mean": 0.11
+    },
+    "UP|13:56-15:30": {
+      "n": 246,
+      "ahead60": 0.484,
+      "mfe60": 0.83,
+      "mae60": -0.69,
+      "net60_mean": -0.04
+    }
+  },
+  "all": {
+    "n": 2327,
+    "ahead60": 0.456,
+    "mfe60": 0.79,
+    "mae60": -0.8,
+    "net60_mean": -0.1
+  },
+  "early": {
+    "n": 302,
+    "ahead60": 0.513,
+    "mfe60": 1.5,
+    "mae60": -1.2,
+    "net60_mean": 0.12
+  },
+  "high_volume": {
+    "threshold": 10.0,
+    "alerts": 258,
+    "trades": 151,
+    "win": 0.649,
+    "mean_pct": 0.22,
+    "rest_trades": 1084,
+    "rest_win": 0.53,
+    "rest_mean_pct": -0.01,
+    "rule": "wait 5 min, enter only if the 5-min high (UP) / low (DOWN) breaks within 25 min; stop 0.5 ATR, breakeven at +0.3 ATR, trail 0.3 ATR; 15:20 square-off; 0.10% cost",
+    "train": {
+      "trades": 91,
+      "win": 0.64,
+      "mean_pct": 0.15
+    },
+    "test": {
+      "trades": 60,
+      "win": 0.67,
+      "mean_pct": 0.33
+    },
+    "note": "found 29-Oct-2026 in a grid of rules on 43 days (walk-forward split 29-Sep) - being verified live in data/ledger"
+  }
+}

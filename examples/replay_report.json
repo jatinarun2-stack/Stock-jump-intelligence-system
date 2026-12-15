@@ -1,0 +1,87 @@
+{
+  "days": 10,
+  "stock_days": 310,
+  "true_events": 6,
+  "detected": 6,
+  "detection_rate": 1.0,
+  "avg_delay_min": 3.1666666666666665,
+  "max_delay_min": 8.0,
+  "false_positive_events": 0,
+  "false_positive_rate_per_100_stock_days": 0.0,
+  "factor_events_misflagged": 0,
+  "notifications": 11,
+  "alert_events": 6,
+  "notifications_per_event": 1.8333333333333333,
+  "onset_error_min": 0.16666666666666666,
+  "details": [
+    {
+      "ticker": "TATAPOWER",
+      "day": "2026-09-16",
+      "result": "detected",
+      "delay_min": 2.0,
+      "true_onset": "10:35",
+      "est_onset": "2026-09-16T10:35:00+05:30",
+      "move_at_detection_pct": 3.13,
+      "jump_score": 71.2
+    },
+    {
+      "ticker": "INFY",
+      "day": "2026-09-17",
+      "result": "detected",
+      "delay_min": 3.0,
+      "true_onset": "13:05",
+      "est_onset": "2026-09-17T13:05:00+05:30",
+      "move_at_detection_pct": -3.19,
+      "jump_score": 79.17
+    },
+    {
+      "ticker": "HINDUNILVR",
+      "day": "2026-09-22",
+      "result": "detected",
+      "delay_min": 8.0,
+      "true_onset": "14:00",
+      "est_onset": "2026-09-22T14:00:00+05:30",
+      "move_at_detection_pct": 2.03,
+      "jump_score": 85.96
+    },
+    {
+      "ticker": "ICICIBANK",
+      "day": "2026-09-23",
+      "result": "detected",
+      "delay_min": 1.0,
+      "true_onset": "09:15",
+      "est_onset": "2026-09-23T09:15:00+05:30",
+      "move_at_detection_pct": 3.39,
+      "jump_score": 89.67
+    },
+    {
+      "ticker": "NESTLEIND",
+      "day": "2026-09-24",
+      "result": "filtered (by design)",
+      "reasons": [
+        "adv<100,000",
+        "adv_value<\u20b95.0Cr"
+      ]
+    },
+    {
+      "ticker": "SUNPHARMA",
+      "day": "2026-09-25",
+      "result": "detected",
+      "delay_min": 3.0,
+      "true_onset": "12:10",
+      "est_onset": "2026-09-25T12:10:00+05:30",
+      "move_at_detection_pct": 3.49,
+      "jump_score": 71.64
+    },
+    {
+      "ticker": "WIPRO",
+      "day": "2026-09-25",
+      "result": "detected",
+      "delay_min": 2.0,
+      "true_onset": "12:40",
+      "est_onset": "2026-09-25T12:39:00+05:30",
+      "move_at_detection_pct": -3.74,
+      "jump_score": 75.35
+    }
+  ]
+}

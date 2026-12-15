@@ -1,0 +1,172 @@
+# Stock Jump Intelligence - configuration
+# Every threshold and weight lives here. Change these values, not Python code.
+
+markets:
+  - NSE
+
+universe:
+  name: NIFTY500                 # label only
+  file: config/universe/nifty500.csv   # columns: ticker,name,exchange,sector,sector_index,market_cap_cr,isin
+  benchmark_index: NIFTY50           # provider symbol mapping handles ^NSEI etc.
+
+filters:
+  minimum_market_cap: 1000           # ₹ Cr (skipped when market cap unknown and allow_unknown_market_cap)
+  allow_unknown_market_cap: true
+  minimum_average_daily_volume: 0           # shares - OFF: share count penalises very high-priced stocks (MRF, HONAUT, ABBOTINDIA); the Rs-value rule below is the liquidity test
+  minimum_average_daily_value_cr: 5         # ₹ Cr traded per day, 20-day average
+  minimum_price: 20                  # ₹
+  minimum_history_days: 40
+
+session:
+  timezone: Asia/Kolkata
+  open: "09:15"
+  close: "15:30"
+  bar_close_delay_seconds: 5         # wait after minute boundary before scanning
+  holidays: ["2026-01-15", "2026-01-26", "2026-03-03", "2026-03-26", "2026-03-31", "2026-04-03", "2026-04-14", "2026-05-01", "2026-05-28", "2026-06-26", "2026-09-14", "2026-10-02", "2026-10-20", "2026-11-10", "2026-11-24", "2026-12-25"]   # NSE equity holidays 2026
+
+market_data:
+  providers: [kite, yahoo]           # fallback order (scanner_kite.ps1 / scanner_yahoo.ps1 choose explicitly)
+  kite:
+    token_file: data/kite_token.json  # written by scripts/kite_login.py
+    rate_per_second: 2.8              # Kite historical API limit is 3/s
+  bar_interval: 1m
+  csv_directory: data/market
+  yahoo:
+    rate_limit_per_minute: 60
+    batch_size: 100                  # tickers per Yahoo request (Nifty 500 = 5 requests per scan)
+  circuit_breaker:
+    failure_threshold: 3
+    cooldown_seconds: 300
+
+statistics:
+  lookback_days: 60                  # daily returns for σ, β
+  atr_period: 14
+  adv_period: 20
+  robust_sigma: false                # true → 1.4826·MAD instead of std
+  session_minutes: 375
+  opening_vol_multiplier: 2.0        # scale σ_w in the first `opening_minutes`
+  opening_minutes: 15
+  volume_profile_min_days: 5         # intraday sessions needed for empirical ToD profile
+  volume_profile_max_days: 20
+  recent_volume_windows_minutes: [5, 15]   # short windows catch midday surges fast
+
+alert_thresholds:
+  # triggers - at least one must fire (absolute %, direction-agnostic)
+  price_change_5m: 2.0
+  price_change_15m: 3.0
+  price_change_1h: 4.0
+  return_zscore: 3.0
+  # confirmations - all must hold
+  volume_multiple: 3.0               # counts as a trigger too
+  min_volume_multiple: 1.5           # confirmation floor
+  min_abs_move_pct: 2.0              # |prev-close → now| floor
+  min_idiosyncratic_move_pct: 1.5    # below this the move is "market/sector-wide"
+  min_company_share: 0.5             # company part must be ≥ this share of |market|+|sector|+|company|
+  # score
+  jump_score: 70
+  candidate_score: 50                # stored in `detections` but not alerted
+  alert_on_market_wide: false
+
+jump_score:
+  renormalize_missing_components: true
+  weights:
+    price_abnormality: 0.40
+    volume_abnormality: 0.25
+    relative_strength: 0.15
+    volatility_adjusted: 0.10
+    news_catalyst: 0.10              # unavailable until Phase 4
+  ramps:                             # linear 0→100 between floor and cap
+    price_abnormality:   {floor: 1.5,  cap: 5.0}    # σ
+    volume_abnormality:  {floor: 1.0,  cap: 6.0}    # × normal (log-scaled)
+    relative_strength:   {floor: 1.0,  cap: 4.0}    # idiosyncratic σ
+    volatility_adjusted: {floor: 0.75, cap: 3.0}    # ATRs
+  window_z_discount: 0.8             # window z counts at 80 % vs day z
+  recent_surge_discount: 0.8
+
+onset:
+  volume_surge_multiple: 3.0
+
+suppression:
+  cooldown_minutes: 30
+  escalation_score_delta: 10
+  escalation_move_pct: 2.0
+  min_minutes_between_notifications: 10   # hard floor, even for escalations
+
+database:
+  url: sqlite:///data/stock_intel.db   # overridden by DATABASE_URL env var
+  persist_bars: false
+
+alerts:
+  sinks: [terminal, json]
+  json_directory: data/alerts
+
+# ---------------------------------------------------------------- Phase 2: news
+news:
+  enabled: true
+  respect_robots_txt: true          # URLs disallowed by a site's robots.txt are skipped
+  timeout_seconds: 12
+  poll_feeds_every_minutes: 3       # publisher RSS polling during the live scan
+  lookback_hours: 24                # on an alert: search news from onset-24h ...
+  after_onset_minutes: 120          # ... up to onset+2h (later items are "coverage")
+  max_articles_per_alert: 8
+  google_news_enabled: false        # OFF: news.google.com robots.txt disallows /rss/search (probe 07-Oct-2026)
+  google_news_rate_per_minute: 20
+  gdelt_enabled: false              # OFF: 07/08-Oct-2026 - 55 searches, 0 useful results, 30 HTTP 429 errors
+  gdelt_rate_per_minute: 4          # GDELT throttles hard (HTTP 429); one request every 15 s is safe
+  aliases_file: config/universe/aliases.yaml
+  dedup_similarity: 0.62
+  dedup_window_hours: 18
+  use_embeddings: auto              # uses sentence-transformers only if installed
+  # Publisher RSS feeds. URLs change from time to time - run
+  #   python scripts/news_check.py --probe
+  # to see which ones work from your connection, and disable/replace dead ones.
+  feeds:
+    - {name: Economic Times Markets, url: "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms", tier: 2}
+    - {name: Economic Times Stocks, url: "https://economictimes.indiatimes.com/markets/stocks/rssfeeds/2146842.cms", tier: 2}
+    - {name: Moneycontrol Business, url: "https://www.moneycontrol.com/rss/business.xml", tier: 2, enabled: false}   # stale: newest item ~2.5 years old (probe 07-Oct-2026)
+    - {name: Moneycontrol Markets, url: "https://www.moneycontrol.com/rss/marketreports.xml", tier: 2, enabled: false}  # stale: newest item ~2.5 years old
+    - {name: Business Standard Markets, url: "https://www.business-standard.com/rss/markets-106.rss", tier: 2}
+    - {name: Business Standard Companies, url: "https://www.business-standard.com/rss/companies-101.rss", tier: 2}
+    - {name: Mint Markets, url: "https://www.livemint.com/rss/markets", tier: 2}
+    - {name: Mint Companies, url: "https://www.livemint.com/rss/companies", tier: 2}
+    - {name: Financial Express Market, url: "https://www.financialexpress.com/market/feed/", tier: 2, enabled: false}  # returned 0 items
+    - {name: BusinessLine Markets, url: "https://www.thehindubusinessline.com/markets/feeder/default.rss", tier: 2}
+    - {name: CNBC-TV18 Market, url: "https://www.cnbctv18.com/commonfeeds/v1/cne/rss/market.xml", tier: 2, enabled: false}  # robots.txt disallows automated access
+  source_tiers:                     # 1 = primary/official, 2 = major financial media, 3 = other (default)
+    nseindia.com: 1
+    bseindia.com: 1
+    sebi.gov.in: 1
+    rbi.org.in: 1
+    reuters.com: 2
+    bloomberg.com: 2
+    economictimes.indiatimes.com: 2
+    business-standard.com: 2
+    livemint.com: 2
+    moneycontrol.com: 2
+    financialexpress.com: 2
+    thehindubusinessline.com: 2
+    cnbctv18.com: 2
+    ndtvprofit.com: 2
+    thehindu.com: 2
+    reuters: 2
+
+# ------------------------------------------------- Phase 3: exchange filings (primary sources)
+# Officially published NSE RSS feeds (nseindia.com/static/rss-feed) and NSE's daily
+# bulk/block-deal files. Nothing is scraped from NSE web pages.
+filings:
+  enabled: true
+  poll_every_minutes: 3
+  rate_per_minute: 20
+  lookback_hours: 48              # filings from onset-48h ... (board-meeting notices, results)
+  after_onset_minutes: 120
+  deals_enabled: true
+  deals_lookback_days: 3
+  feeds:
+    - {name: NSE Announcements,       category: announcement,     url: "https://nsearchives.nseindia.com/content/RSS/Online_announcements.xml"}
+    - {name: NSE Financial Results,   category: financial_results, url: "https://nsearchives.nseindia.com/content/RSS/Financial_Results.xml"}
+    - {name: NSE Board Meetings,      category: board_meeting,    url: "https://nsearchives.nseindia.com/content/RSS/Board_Meetings.xml"}
+    - {name: NSE Corporate Actions,   category: corporate_action, url: "https://nsearchives.nseindia.com/content/RSS/Corporate_action.xml"}
+    - {name: NSE Insider Trading,     category: insider_trading,  url: "https://nsearchives.nseindia.com/content/RSS/InsiderTrading.xml"}
+    - {name: NSE SAST Reg 29,         category: substantial_acquisition, url: "https://nsearchives.nseindia.com/content/RSS/Sast_Regulation29.xml"}
+    - {name: NSE Daily Buyback,       category: buyback,          url: "https://nsearchives.nseindia.com/content/RSS/Daily_Buyback.xml"}
+    - {name: NSE Shareholding Pattern, category: shareholding,    url: "https://nsearchives.nseindia.com/content/RSS/Shareholding_Pattern.xml", enabled: false}

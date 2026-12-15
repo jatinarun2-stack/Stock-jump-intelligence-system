@@ -1,0 +1,493 @@
+{
+  "alert_id": "WIPRO-20260925-DN",
+  "action": "update",
+  "as_of": "2026-09-25T13:40:00+05:30",
+  "ticker": "WIPRO",
+  "name": "Wipro",
+  "exchange": "NSE",
+  "sector": "IT",
+  "price": 977.357989,
+  "prev_close": 1044.514484,
+  "return_pct": -6.429446,
+  "abnormal_move_pct": -6.429446,
+  "abnormal_move_anchor": "day",
+  "company_specific_move_pct": -7.533553,
+  "direction": "DOWN",
+  "intraday_high": 1049.267164,
+  "intraday_low": 971.041423,
+  "day_open": 1049.157562,
+  "gap_pct": 0.44452,
+  "vwap": 1013.060527,
+  "dist_vwap_pct": -3.524226,
+  "dist_high_pct": -6.853276,
+  "window_returns_pct": {
+    "1": 0.137194,
+    "5": 0.295875,
+    "15": 0.216267,
+    "30": 0.573067,
+    "60": -5.014704
+  },
+  "window_z": {
+    "1": 1.227219,
+    "5": 1.18268,
+    "15": 0.499299,
+    "30": 0.933875,
+    "60": -5.945375
+  },
+  "return_zscore": -3.094011,
+  "atr_move": -1.97991,
+  "volume_multiple": 1.337699,
+  "volume_z": 1.452019,
+  "effective_volume_multiple": 1.618236,
+  "recent_volume_multiple": 2.022795,
+  "recent_volume_multiples": {
+    "5": 1.995605,
+    "15": 2.022795
+  },
+  "volume_method": "empirical",
+  "market_cap_cr": null,
+  "adv_value_cr": 464.671564,
+  "jump_score": 71.55,
+  "jump_components": {
+    "price_abnormality": 93.037139,
+    "volume_abnormality": 26.863925,
+    "relative_strength": 100.0,
+    "volatility_adjusted": 54.662647,
+    "news_catalyst": null
+  },
+  "missing_components": [
+    "news_catalyst"
+  ],
+  "triggers": [
+    "60m_move -5.01% ≥ 4.0%",
+    "return_z -3.09 ≥ 3.0"
+  ],
+  "decomposition": {
+    "stock_ret_pct": -6.429446,
+    "market_ret_pct": 0.411047,
+    "sector_ret_pct": 0.881302,
+    "market_source": "index:NIFTY50",
+    "sector_source": "index:NIFTY_IT",
+    "excess_vs_market_pct": -6.840493,
+    "excess_vs_sector_pct": -7.310748,
+    "market_component_pct": 0.486534,
+    "sector_component_pct": 0.401575,
+    "company_component_pct": -7.533553,
+    "share_market": 0.057772,
+    "share_sector": 0.047684,
+    "share_company": 0.894545,
+    "idio_z": -5.281303
+  },
+  "classification": {
+    "company_specific": 0.894545,
+    "sector": 0.047684,
+    "market": 0.057772,
+    "method": "beta decomposition (statistical)"
+  },
+  "timing": {
+    "price_onset": "2026-09-25T12:39:00+05:30",
+    "volume_onset": "2026-09-25T12:40:00+05:30",
+    "first_detected": "2026-09-25T12:42:00+05:30",
+    "last_updated": "2026-09-25T13:40:00+05:30",
+    "n_updates": 58
+  },
+  "catalyst": {
+    "status": "NOT_ANALYSED",
+    "category": null,
+    "description": null,
+    "confidence": null,
+    "note": "Catalyst search arrives in Phases 2-4. No reason is inferred."
+  },
+  "evidence": [
+    {
+      "claim": "Last traded price 977.36, -6.43% vs previous close 1044.51",
+      "source": "synthetic",
+      "source_type": "market_data",
+      "timestamp": "2026-09-25T13:39:00+05:30"
+    },
+    {
+      "claim": "Most abnormal move: -6.43% over the day (return z -3.09 day, max window z 5.9)",
+      "source": "synthetic",
+      "source_type": "derived_statistic",
+      "timestamp": "2026-09-25T13:39:00+05:30"
+    },
+    {
+      "claim": "Cumulative volume 3,758,955 = 1.3× typical for this time of day (empirical profile)",
+      "source": "synthetic",
+      "source_type": "market_data",
+      "timestamp": "2026-09-25T13:39:00+05:30"
+    },
+    {
+      "claim": "Benchmark +0.41% (index:NIFTY50)",
+      "source": "synthetic",
+      "source_type": "market_data",
+      "timestamp": "2026-09-25T13:39:00+05:30"
+    },
+    {
+      "claim": "Sector +0.88% (index:NIFTY_IT)",
+      "source": "synthetic",
+      "source_type": "market_data",
+      "timestamp": "2026-09-25T13:39:00+05:30"
+    }
+  ],
+  "disclaimers": [
+    "Information/research tool only; not investment advice; no buy/sell signal is generated.",
+    "Return decomposition is a statistical attribution (beta model), not a catalyst."
+  ],
+  "history": [
+    {
+      "as_of": "2026-09-25T12:42:00+05:30",
+      "action": "new",
+      "jump_score": 75.35,
+      "return_pct": -3.735102
+    },
+    {
+      "as_of": "2026-09-25T12:43:00+05:30",
+      "action": "update",
+      "jump_score": 79.99,
+      "return_pct": -4.665896
+    },
+    {
+      "as_of": "2026-09-25T12:44:00+05:30",
+      "action": "update",
+      "jump_score": 83.74,
+      "return_pct": -5.707854
+    },
+    {
+      "as_of": "2026-09-25T12:45:00+05:30",
+      "action": "update",
+      "jump_score": 87.68,
+      "return_pct": -6.573439
+    },
+    {
+      "as_of": "2026-09-25T12:46:00+05:30",
+      "action": "update",
+      "jump_score": 88.06,
+      "return_pct": -6.447124
+    },
+    {
+      "as_of": "2026-09-25T12:47:00+05:30",
+      "action": "update",
+      "jump_score": 90.0,
+      "return_pct": -6.486572
+    },
+    {
+      "as_of": "2026-09-25T12:48:00+05:30",
+      "action": "update",
+      "jump_score": 89.97,
+      "return_pct": -6.493219
+    },
+    {
+      "as_of": "2026-09-25T12:49:00+05:30",
+      "action": "update",
+      "jump_score": 88.77,
+      "return_pct": -6.498649
+    },
+    {
+      "as_of": "2026-09-25T12:50:00+05:30",
+      "action": "update",
+      "jump_score": 86.48,
+      "return_pct": -6.449033
+    },
+    {
+      "as_of": "2026-09-25T12:51:00+05:30",
+      "action": "update",
+      "jump_score": 86.77,
+      "return_pct": -6.511701
+    },
+    {
+      "as_of": "2026-09-25T12:52:00+05:30",
+      "action": "escalate",
+      "jump_score": 85.05,
+      "return_pct": -6.60294
+    },
+    {
+      "as_of": "2026-09-25T12:53:00+05:30",
+      "action": "update",
+      "jump_score": 85.84,
+      "return_pct": -6.577234
+    },
+    {
+      "as_of": "2026-09-25T12:54:00+05:30",
+      "action": "update",
+      "jump_score": 86.26,
+      "return_pct": -6.547009
+    },
+    {
+      "as_of": "2026-09-25T12:55:00+05:30",
+      "action": "update",
+      "jump_score": 86.45,
+      "return_pct": -6.527592
+    },
+    {
+      "as_of": "2026-09-25T12:56:00+05:30",
+      "action": "update",
+      "jump_score": 85.86,
+      "return_pct": -6.514683
+    },
+    {
+      "as_of": "2026-09-25T12:57:00+05:30",
+      "action": "update",
+      "jump_score": 86.22,
+      "return_pct": -6.607093
+    },
+    {
+      "as_of": "2026-09-25T12:58:00+05:30",
+      "action": "update",
+      "jump_score": 85.77,
+      "return_pct": -6.65029
+    },
+    {
+      "as_of": "2026-09-25T12:59:00+05:30",
+      "action": "update",
+      "jump_score": 85.93,
+      "return_pct": -6.781583
+    },
+    {
+      "as_of": "2026-09-25T13:00:00+05:30",
+      "action": "update",
+      "jump_score": 86.06,
+      "return_pct": -6.809272
+    },
+    {
+      "as_of": "2026-09-25T13:01:00+05:30",
+      "action": "update",
+      "jump_score": 88.4,
+      "return_pct": -6.840044
+    },
+    {
+      "as_of": "2026-09-25T13:02:00+05:30",
+      "action": "update",
+      "jump_score": 86.49,
+      "return_pct": -6.907001
+    },
+    {
+      "as_of": "2026-09-25T13:03:00+05:30",
+      "action": "update",
+      "jump_score": 86.96,
+      "return_pct": -6.998744
+    },
+    {
+      "as_of": "2026-09-25T13:04:00+05:30",
+      "action": "update",
+      "jump_score": 86.99,
+      "return_pct": -6.858362
+    },
+    {
+      "as_of": "2026-09-25T13:05:00+05:30",
+      "action": "update",
+      "jump_score": 85.43,
+      "return_pct": -6.872833
+    },
+    {
+      "as_of": "2026-09-25T13:06:00+05:30",
+      "action": "update",
+      "jump_score": 84.81,
+      "return_pct": -6.912128
+    },
+    {
+      "as_of": "2026-09-25T13:07:00+05:30",
+      "action": "update",
+      "jump_score": 84.98,
+      "return_pct": -6.966729
+    },
+    {
+      "as_of": "2026-09-25T13:08:00+05:30",
+      "action": "update",
+      "jump_score": 84.71,
+      "return_pct": -6.991082
+    },
+    {
+      "as_of": "2026-09-25T13:09:00+05:30",
+      "action": "update",
+      "jump_score": 84.53,
+      "return_pct": -6.953733
+    },
+    {
+      "as_of": "2026-09-25T13:10:00+05:30",
+      "action": "update",
+      "jump_score": 84.07,
+      "return_pct": -6.962613
+    },
+    {
+      "as_of": "2026-09-25T13:11:00+05:30",
+      "action": "update",
+      "jump_score": 84.03,
+      "return_pct": -6.986557
+    },
+    {
+      "as_of": "2026-09-25T13:12:00+05:30",
+      "action": "update",
+      "jump_score": 83.29,
+      "return_pct": -6.932055
+    },
+    {
+      "as_of": "2026-09-25T13:13:00+05:30",
+      "action": "update",
+      "jump_score": 83.08,
+      "return_pct": -6.930284
+    },
+    {
+      "as_of": "2026-09-25T13:14:00+05:30",
+      "action": "update",
+      "jump_score": 83.0,
+      "return_pct": -6.930681
+    },
+    {
+      "as_of": "2026-09-25T13:15:00+05:30",
+      "action": "update",
+      "jump_score": 81.98,
+      "return_pct": -6.785151
+    },
+    {
+      "as_of": "2026-09-25T13:16:00+05:30",
+      "action": "update",
+      "jump_score": 80.45,
+      "return_pct": -6.870686
+    },
+    {
+      "as_of": "2026-09-25T13:17:00+05:30",
+      "action": "update",
+      "jump_score": 80.1,
+      "return_pct": -6.838703
+    },
+    {
+      "as_of": "2026-09-25T13:18:00+05:30",
+      "action": "update",
+      "jump_score": 79.4,
+      "return_pct": -6.760693
+    },
+    {
+      "as_of": "2026-09-25T13:19:00+05:30",
+      "action": "update",
+      "jump_score": 78.87,
+      "return_pct": -6.895193
+    },
+    {
+      "as_of": "2026-09-25T13:20:00+05:30",
+      "action": "update",
+      "jump_score": 78.25,
+      "return_pct": -6.84484
+    },
+    {
+      "as_of": "2026-09-25T13:21:00+05:30",
+      "action": "update",
+      "jump_score": 77.77,
+      "return_pct": -6.761914
+    },
+    {
+      "as_of": "2026-09-25T13:22:00+05:30",
+      "action": "update",
+      "jump_score": 76.95,
+      "return_pct": -6.721499
+    },
+    {
+      "as_of": "2026-09-25T13:23:00+05:30",
+      "action": "update",
+      "jump_score": 76.33,
+      "return_pct": -6.731544
+    },
+    {
+      "as_of": "2026-09-25T13:24:00+05:30",
+      "action": "update",
+      "jump_score": 75.92,
+      "return_pct": -6.624815
+    },
+    {
+      "as_of": "2026-09-25T13:25:00+05:30",
+      "action": "update",
+      "jump_score": 76.25,
+      "return_pct": -6.631371
+    },
+    {
+      "as_of": "2026-09-25T13:26:00+05:30",
+      "action": "update",
+      "jump_score": 76.86,
+      "return_pct": -6.761375
+    },
+    {
+      "as_of": "2026-09-25T13:27:00+05:30",
+      "action": "update",
+      "jump_score": 76.51,
+      "return_pct": -6.640134
+    },
+    {
+      "as_of": "2026-09-25T13:28:00+05:30",
+      "action": "update",
+      "jump_score": 75.92,
+      "return_pct": -6.74298
+    },
+    {
+      "as_of": "2026-09-25T13:29:00+05:30",
+      "action": "update",
+      "jump_score": 74.99,
+      "return_pct": -6.735188
+    },
+    {
+      "as_of": "2026-09-25T13:30:00+05:30",
+      "action": "update",
+      "jump_score": 76.18,
+      "return_pct": -6.707759
+    },
+    {
+      "as_of": "2026-09-25T13:31:00+05:30",
+      "action": "update",
+      "jump_score": 74.42,
+      "return_pct": -6.63611
+    },
+    {
+      "as_of": "2026-09-25T13:32:00+05:30",
+      "action": "update",
+      "jump_score": 74.42,
+      "return_pct": -6.698532
+    },
+    {
+      "as_of": "2026-09-25T13:33:00+05:30",
+      "action": "update",
+      "jump_score": 74.33,
+      "return_pct": -6.667342
+    },
+    {
+      "as_of": "2026-09-25T13:34:00+05:30",
+      "action": "update",
+      "jump_score": 74.57,
+      "return_pct": -6.702727
+    },
+    {
+      "as_of": "2026-09-25T13:35:00+05:30",
+      "action": "update",
+      "jump_score": 75.16,
+      "return_pct": -6.705481
+    },
+    {
+      "as_of": "2026-09-25T13:36:00+05:30",
+      "action": "update",
+      "jump_score": 75.54,
+      "return_pct": -6.724948
+    },
+    {
+      "as_of": "2026-09-25T13:37:00+05:30",
+      "action": "update",
+      "jump_score": 76.14,
+      "return_pct": -6.617807
+    },
+    {
+      "as_of": "2026-09-25T13:38:00+05:30",
+      "action": "update",
+      "jump_score": 76.56,
+      "return_pct": -6.643768
+    },
+    {
+      "as_of": "2026-09-25T13:39:00+05:30",
+      "action": "update",
+      "jump_score": 76.53,
+      "return_pct": -6.557643
+    },
+    {
+      "as_of": "2026-09-25T13:40:00+05:30",
+      "action": "update",
+      "jump_score": 71.55,
+      "return_pct": -6.429446
+    }
+  ]
+}
